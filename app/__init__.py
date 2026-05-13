@@ -29,6 +29,55 @@ def show_welcome():
 
 
 #-----------------------------------------------------------
+# Signup page
+#-----------------------------------------------------------
+@app.get("/user/new")
+def show_signup_form():
+    return render_template("pages/user_form.jinja")
+
+#-----------------------------------------------------------
+# handle user Signup 
+#-----------------------------------------------------------
+@app.post("/user")
+def add_user():
+    firstname = request.form.get('firstname', '').strip()
+    lastname  = request.form.get('lastname',  '').strip()
+    username = request.form.get('username', '').strip().lower()
+    password = request.form.get('password', '').strip()
+
+    with connect_db() as db:
+        sql = "SELECT id FROM user WHERE username=?"
+        params = (username,)
+        user = db.execute(sql, params).fetchone()
+
+        if user:
+            flash(f"Username '{username}' already exists", "error")
+            return redirect("/user/new")
+
+        pass_hash = generate_password_hash(password)
+
+        sql = """
+            INSERT INTO user (firstname, lastname, username, pass_hash)
+            VALUES (?, ?, ?, ?)
+        """
+        params = (firstname, lastname, username, pass_hash)
+        db.execute(sql, params)
+
+        flash("Account created. Please login", "success")
+        return redirect("/login")
+
+
+#-----------------------------------------------------------
+# Login page
+#-----------------------------------------------------------
+@app.get("/login")
+@login_required
+def login_page():
+    # Can only access this route if logged in
+    return render_template("pages/login.jinja")
+    ...
+    
+#-----------------------------------------------------------
 # Creature list page - Show all the creatures
 #-----------------------------------------------------------
 @app.get("/creatures")
