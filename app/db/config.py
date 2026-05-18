@@ -20,19 +20,43 @@ class UserTable:
     NAME = "users"
 
     SCHEMA = """
-        CREATE TABLE user (
-        id        INTEGER PRIMARY KEY AUTOINCREMENT,
-        forename  TEXT NOT NULL,
-        surname   TEXT NOT NULL,
-        username  TEXT NOT NULL UNIQUE,
-         TEXT NOT NULL
-    )
+        CREATE TABLE users (
+            id        INTEGER PRIMARY KEY AUTOINCREMENT,
+            forename  TEXT NOT NULL,
+            surname   TEXT NOT NULL,
+            username  TEXT NOT NULL UNIQUE,
+            password_hash TEXT NOT NULL
+        )
     """
 
     SEED_DATA = """
+        INSERT INTO users (forename, surname, username, password_hash)
+        VALUES ("Test", "User", "test", "scrypt:32768:8:1$n7eJTucLbaGmUpAM$c1776374a8d456a6eaf61bccc08db5e1fcc4ff3b3983d364c45ab13074255eeae0a393afb11f99a9fe63fb1d980992ace17a72ba70324523b11e92e36cbe4252")
     """
 
-# Add more table classes here...
+class MessageTable:
+
+    NAME = "messages"
+
+    SCHEMA = """
+        CREATE TABLE messages (
+            id        INTEGER PRIMARY KEY AUTOINCREMENT,
+            title  TEXT NOT NULL,
+            body   TEXT NOT NULL,
+            user_id  INTEGER NOT NULL,
+
+            FOREIGN KEY (user_id) REFERENCES users(id)
+        )
+    """
+
+    SEED_DATA = """
+        INSERT INTO messages (title, body, user_id)
+            VALUES ("Test MEssage", "Hello!", 1),
+                    ("Test MEssage 2", "Hello!", 1),
+                    ("Test MEssage 3", "Hello!", 1),
+                    ("Test MEssage 4", "Hello!", 1)
+    """
+
 
 
 
@@ -53,6 +77,7 @@ class UserTable:
 
 TABLES = [
     UserTable,
+    MessageTable,
     # Add more tables here...
 ]
 

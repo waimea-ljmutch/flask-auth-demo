@@ -27,7 +27,14 @@ app = Flask(__name__)
 def show_welcome():
     return render_template("pages/welcome.jinja")
 
-
+#-----------------------------------------------------------
+# checking if logged in
+#-----------------------------------------------------------
+@app.get("/admin")
+@login_required
+def admin_page():
+    # Can only access this route if logged in
+    ...
 #-----------------------------------------------------------
 # Signup page
 #-----------------------------------------------------------
@@ -46,7 +53,7 @@ def add_user():
     password = request.form.get('password', '').strip()
 
     with connect_db() as db:
-        sql = "SELECT id FROM user WHERE username=?"
+        sql = "SELECT id FROM users WHERE username=?"
         params = (username,)
         user = db.execute(sql, params).fetchone()
 
@@ -57,7 +64,7 @@ def add_user():
         pass_hash = generate_password_hash(password)
 
         sql = """
-            INSERT INTO user (firstname, lastname, username, pass_hash)
+            INSERT INTO users (forename, surname, username, password_hash)
             VALUES (?, ?, ?, ?)
         """
         params = (firstname, lastname, username, pass_hash)
@@ -71,28 +78,53 @@ def add_user():
 # Login page
 #-----------------------------------------------------------
 @app.get("/login")
-@login_required
 def login_page():
     # Can only access this route if logged in
     return render_template("pages/login.jinja")
     ...
-    
 #-----------------------------------------------------------
-# Creature list page - Show all the creatures
+# Login route
 #-----------------------------------------------------------
-@app.get("/creatures")
-def show_all_creatures():
+@app.get("/logout")
+def logout_admin():
+    session.clear()
+    flash(f"You have been logged out", "success")
+    return redirect("/")
+
+#-----------------------------------------------------------
+# login page
+#-----------------------------------------------------------
+@app.post("/login")
+def login_user():
+    username = request.form.get('username', '').strip().lower()
+    password = request.form.get('password', '').strip()
+
     with connect_db() as db:
         sql = """
-            SELECT id, species, name
-            FROM creatures
+            SELECT id, forename, surname, password_hash
+            FROM users
+            WHERE username=?
         """
-        params = ()
-        creatures = db.execute(sql, params).fetchall()
+        params = (username,)
+        user = db.execute(sql, params).fetchone()
 
-        return render_template("pages/creature_list.jinja", creatures=creatures)
+        if not user:
+            flash(f"Unknown user", "error")
+            return redirect("/login")
 
+        if not check_password_hash(user["password_hash"], password):
+            flash(f"Incorrect password", "error")
+            return redirect("/login")
 
+        session["logged_in"] = True
+        session["user"] = {
+            "username": username,
+            "forename": user["forename"],
+            "surname":  user["surname"],
+        }
+
+        flash("Login successful", "success")
+        return redirect("/")
 #-----------------------------------------------------------
 # Help page - Show some help
 #-----------------------------------------------------------
