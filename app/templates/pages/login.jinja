@@ -1,5 +1,5 @@
 {#=====================================================
-  login page page
+  Help page
 =====================================================#}
 
 {% extends 'pages/base.jinja' %}
@@ -8,20 +8,21 @@
 {% block content %}
 
     <h2>Login</h2>
-    
+
     <form method="post" action="/login">
-    <label>
-        Username
-        <input name="username" type="text" required>
-    </label>
 
-    <label>
-        Password
-        <input name="password" type="password" required>
-    </label>
+        <label>
+            Username
+            <input type="text" name="username" required>
+        </label>
 
-    <button>Login</button>
-</form>
+        <label>
+            Password
+            <input type="password" name="password" required>
+        </label>
+
+        <button>Login</button>
+    </form>
 
 {% endblock %}
 

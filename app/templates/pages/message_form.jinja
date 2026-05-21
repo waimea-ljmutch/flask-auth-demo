@@ -1,0 +1,28 @@
+{#=====================================================
+  New Message page
+=====================================================#}
+
+{% extends 'pages/base.jinja' %}
+
+
+{% block content %}
+
+    <h2>Post a Message</h2>
+
+    <form method="post" action="/message">
+
+        <label>
+            Message Title
+            <input type="text" name="title" required>
+        </label>
+
+        <label>
+            Message Body
+            <textarea name="body" rows="8" required></textarea>
+        </label>
+
+        <button>Post Message</button>
+    </form>
+
+{% endblock %}
+

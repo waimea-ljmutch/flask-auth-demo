@@ -13,7 +13,7 @@
 
 	<title>Creatures {% block title %}{% endblock %}</title>
 
-    <link rel="icon" href="/static/images/icon.svg">
+    <script src="https://unpkg.com/lucide@latest"></script>
 
     <script src="/static/js/utils.js"></script>
 
@@ -26,16 +26,29 @@
 
     <header>
         <a href="/">
-            <img src="/static/images/icon.svg" alt="Creature Icon" class="logo">
+            <img src="/static/images/icon.png" alt="Message Icon" class="logo">
         </a>
 
-        <h1>Creatures</h1>
+        <h1>Messages</h1>
+
+        <span class="greeting">
+            {% if session.logged_in %}
+                Welcome, <strong>{{ session.user.forename }}</strong>!
+            {% else %}
+                Welcome, guest!
+            {% endif %}
+        </span>
 
         <nav>
-            <a href="/">Home</a>
-            <a href="/user/new">Signup</a>
-            <a href="/login">Login</a>
-            <a href="/help">Help</a>
+            <a href="/messages">Messages</a>
+
+            {% if session.logged_in %}
+                <a href="/message/new">Post a Message</a>
+                <a href="/logout">Logout</a>
+            {% else %}
+                <a href="/login">Login</a>
+                <a href="/user/new">Sign-Up</a>
+            {% endif %}
         </nav>
     </header>
 
@@ -49,7 +62,10 @@
 
     </main>
 
+    <script>
+        lucide.createIcons();
+    </script>
+
 </body>
 
 </html>
-

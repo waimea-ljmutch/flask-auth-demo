@@ -7,31 +7,32 @@
 
 {% block content %}
 
-    <h2>Signup</h2>
+    <h2>Sign Up</h2>
 
-   <form method="post" action="/user">
-    <label>
-        Firstname
-        <input name="firstname" type="text" required>
-    </label>
+    <form method="post" action="/user">
 
-    <label>
-        Lastname
-        <input name="lastname" type="text" required>
-    </label>
+        <label>
+            Forename
+            <input type="text" name="forename" required>
+        </label>
 
-    <label>
-        Username
-        <input name="username" type="text" required>
-    </label>
+        <label>
+            Surname
+            <input type="text" name="surname" required>
+        </label>
 
-    <label>
-        Password
-        <input name="password" type="password" required>
-    </label>
+        <label>
+            Username
+            <input type="text" name="username" required>
+        </label>
 
-    <button>Sign Up</button>
-</form>
+        <label>
+            Password
+            <input type="password" name="password" required>
+        </label>
+
+        <button>Submit</button>
+    </form>
 
 {% endblock %}
 
