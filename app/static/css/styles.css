@@ -4,12 +4,12 @@
 ===========================================================*/
 
 :root {
-    --base-col:         #3cdae6;
-    --accent-col:       #43773d;
+    --base-col:         #3cdbe6;
+    --accent-col:       #3a5c36;
 
-    --base-col-lightest: color-mix(in srgb, var(--base-col), #f2f6f7 90%);
-    --base-col-lighter:  color-mix(in srgb, var(--base-col), #cbd2d4 70%);
-    --base-col-light:    color-mix(in srgb, var(--base-col), #aeb3b4 60%);
+    --base-col-lightest: color-mix(in srgb, var(--base-col), #e0dcdc 90%);
+    --base-col-lighter:  color-mix(in srgb, var(--base-col), #b9b9b9 70%);
+    --base-col-light:    color-mix(in srgb, var(--base-col), #909091 60%);
     --base-col-dark:     color-mix(in srgb, var(--base-col), #000 20%);
     --base-col-darker:   color-mix(in srgb, var(--base-col), #000 60%);
     --base-col-darkest:  color-mix(in srgb, var(--base-col), #000 90%);
@@ -27,14 +27,14 @@
     --border-radius:    1rem;
     --border-radius-sm: 0.25rem;
 
-    --drop-shadow:      0 0.25rem 1rem rgba(12, 11, 11, 0.267);
+    --drop-shadow:      0 0.25rem 1rem rgba(0, 0, 0, 0.267);
 
     --link-col:         var(--accent-col);
 
     --button-bg:        var(--accent-col);
     --button-col:       var(--text-col-inv);
-    --button-shadow:    0 0.1rem 0.2rem #0004;
-    --button-shadow-up: 0 0.2rem 0.3rem #0008;
+    --button-shadow:    0 0.1rem 0.2rem rgba(49, 48, 48, 0.267);
+    --button-shadow-up: 0 0.2rem 0.3rem rgba(41, 40, 40, 0.533);
 
     --padding-lg:       2rem;
     --padding:          1rem;
@@ -44,7 +44,7 @@
     --gap:              1rem;
     --gap-sm:           0.5rem;
 
-    --content-width:    60rem;
+    --content-width:    70rem;
 }
 
 
@@ -92,23 +92,35 @@ body > header {
     padding: var(--padding);
     background-color: var(--page-header-bg);
     color: var(--text-col-inv);
-    border-bottom: 3px solid var(--border-col);
+    border-bottom: 4px solid var(--border-col);
     box-shadow: var(--drop-shadow);
     position: sticky;
     top: 0;
 
-    .logo {
-        width: 3rem;
-        height: 3rem;
-    }
-
     h1 {
         font-size: 2rem;
+        align-items: center;
+        padding: var(--padding);
+        border: solid;
+        background-color: #3a5c36;
+        border-color: #000;
+        border-radius: 10px ;
+        border-width: 3px;
+        box-shadow: var(--drop-shadow);
     }
 
     .greeting {
         flex: 1;
         text-align: center;
+        color:#e0dcdc;
+        align-items: center;
+        padding: var(--padding);
+        border: solid;
+        background-color: #3a5c36;
+        border-color: #000;
+        border-radius: 10px ;
+        border-width: 3px;
+        box-shadow: var(--drop-shadow);
     }
 
     nav {
@@ -116,7 +128,15 @@ body > header {
         gap: var(--gap);
 
         a {
-            color: var(--link-col);
+            color:#e0dcdc;
+            align-items: center;
+            padding: var(--padding);
+            border: solid;
+            background-color: #3a5c36;
+            border-color: #000;
+            border-radius: 10px ;
+            border-width: 3px;
+            box-shadow: var(--drop-shadow);
         }
     }
 }
@@ -128,6 +148,15 @@ main > h1.welcome {
     font-size: 5rem;
     text-align: center;
     margin-block: 10rem;
+    color:#e0dcdc;
+    align-items: center;
+    padding: var(--padding);
+    border: solid;
+    background-color: #3a5c36;
+    border-color: #000;
+    border-radius: 10px ;
+    border-width: 3px;
+    box-shadow: var(--drop-shadow);
 }
 
 
@@ -135,6 +164,15 @@ main > h2 {
     font-size: 5rem;
     text-align: center;
     margin-block: 2rem;
+    color:#e0dcdc;
+    align-items: center;
+    padding: var(--padding);
+    border: solid;
+    background-color: #3a5c36;
+    border-color: #000;
+    border-radius: 10px ;
+    border-width: 3px;
+    box-shadow: var(--drop-shadow);
 }
 
 
@@ -232,6 +270,7 @@ form {
             h3 {
                 font-size: 1.5rem;
                 color: var(--text-col-inv);
+            
             }
         }
 

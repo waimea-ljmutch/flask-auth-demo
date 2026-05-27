@@ -84,7 +84,7 @@ def process_new_user():
 # -----------------------------------------------------------
 @app.get("/login")
 def show_login_form():
-    return render_template("pages/loginjinja")
+    return render_template("pages/login.jinja")
 
 
 # -----------------------------------------------------------
