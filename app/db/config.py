@@ -51,10 +51,10 @@ class MessageTable:
 
     SEED_DATA = """
         INSERT INTO messages (title, body, user_id)
-            VALUES ("Test MEssage", "Hello!", 1),
-                    ("Test MEssage 2", "Hello!", 1),
-                    ("Test MEssage 3", "Hello!", 1),
-                    ("Test MEssage 4", "Hello!", 1)
+            VALUES ("pancakes are awsome", "do you know the muffin man!", 1),
+                    ("waffles are better tho", "did you that labs cna be hunting dogs they are also very cute and fun dogs to hang with", 1),
+                    ("helldive!", "helldivers is a peak game for demicratic situations", 1),
+                    ("jack", "maccas is a pretty yummy place to go to when you wanna get good burgers", 1)
     """
 
 
